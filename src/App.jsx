@@ -8,6 +8,10 @@ import backend from './assets/project_cards_img/backend.jpg'
 import controle_de_estoque from './assets/project_cards_img/controle_de_estoque.jpg'
 
 
+import { useState } from 'react'
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { projects } from './data/projects'
+import ProjectDetails from './pages/ProjectDetails'
 import './App.css'
 
 const services = [
@@ -348,7 +352,8 @@ function ServiceIcon({ type }) {
   )
 }
 
-function App() {
+function HomePage() {
+  const [activeProject, setActiveProject] = useState(null)
   return (
     <main className="site-shell">
       <FloatingTechBackground />
@@ -419,113 +424,48 @@ function App() {
           <span>Portfólio</span>
           <h2>Projetos em Destaque</h2>
         </div>
-        <div className="placeholder-grid">
-          
 
-  <article className="project-card">
-    <img
-      src={loja}
-      alt="Projeto de cardápio digital"
-      className="project-card-image"
-    />
+      <div className="placeholder-grid">
+        {projects.map((project) => (
+          <article className="project-card" key={project.slug}>
 
-    <div className="project-card-content">
-      <h3>Loja virtual</h3>
-      <p>
-        E-commerce de todos os seus produtos
-      </p>
-    </div>
-  </article>
+            <button
+              type="button"
+              className="project-card-trigger"
+              onClick={() =>
+                setActiveProject(
+                  activeProject === project.slug ? null : project.slug
+                )
+              }
+              aria-expanded={activeProject === project.slug}
+            >
+              <img
+                src={project.image}
+                alt={project.alt}
+                className="project-card-image"
+              />
 
-  <article className="project-card">
-    <img
-      src={tetris}
-      alt="Projeto de cardápio digital"
-      className="project-card-image"
-    />
+              <div className="project-card-content">
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+              </div>
+            </button>
 
-    <div className="project-card-content">
-      <h3>Tetronomio Classic</h3>
-      <p>
-        Projeto autoral de aplicativo para Android e IOS
-      </p>
-    </div>
-  </article>
+            {activeProject === project.slug && (
+              <div className="project-card-action">
+                <Link
+                  to={`/portfolio/${project.slug}`}
+                  className="project-link"
+                >
+                  Ver projeto →
+                </Link>
+              </div>
+            )}
 
-  <article className="project-card">
-    <img
-      src={db}
-      alt="Projeto de cardápio digital"
-      className="project-card-image"
-    />
-
-    <div className="project-card-content">
-      <h3>Cardápio digital</h3>
-      <p>
-        Sistema de cardápio online para restaurantes,
-        com apresentação de produtos e pedidos.
-      </p>
-    </div>
-  </article>
-
-    <article className="project-card">
-    <img
-      src={backend}
-      alt="Projeto de cardápio digital"
-      className="project-card-image"
-    />
-
-    <div className="project-card-content">
-      <h3>Sistema de Autenticação e Gestão de Mídia</h3>
-      <p>
-        Plataforma backend completa para gerenciamento de usuários e arquivos.
-      </p>
-    </div>
-  </article>
-
-    <article className="project-card">
-    <img
-      src={cardapio_digital}
-      alt="Projeto de cardápio digital"
-      className="project-card-image"
-    />
-
-    <div className="project-card-content">
-      <h3>Cardápio digital</h3>
-      <p>
-        Sistema de cardápio online para restaurantes,
-        com apresentação de produtos e pedidos.
-      </p>
-    </div>
-  </article>
-
-    <article className="project-card">
-    <img
-      src={controle_de_estoque}
-      alt="Projeto de cardápio digital"
-      className="project-card-image"
-    />
-
-    <div className="project-card-content">
-      <h3>Sistemas de gestão</h3>
-      <p>
-          Controle de estoque, clientes e relatórios
-      </p>
-    </div>
-  </article>
-
-          {/* 
-          <article>
-            <h3></h3>
-            <p></p>
           </article>
+        ))}
+      </div>
 
-          <article>
-            <h3></h3>
-            <p></p>
-          </article> */}
-
-        </div>
       </section>
 
       <section className="about-section" id="sobre">
@@ -547,6 +487,20 @@ function App() {
         </a>
       </footer>
     </main>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route
+          path="/portfolio/:slug"
+          element={<ProjectDetails />}
+        />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
