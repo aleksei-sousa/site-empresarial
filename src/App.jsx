@@ -1,4 +1,13 @@
 import heroImage from './assets/Image_home.png'
+
+import db from './assets/project_cards_img/db.jpg'
+import cardapio_digital from './assets/project_cards_img/cardapio_digital_p.jpg'
+import loja from './assets/project_cards_img/loja.jpg'
+import tetris from './assets/project_cards_img/tetris.jpg'
+import backend from './assets/project_cards_img/backend.jpg'
+import controle_de_estoque from './assets/project_cards_img/controle_de_estoque.jpg'
+
+
 import './App.css'
 
 const services = [
@@ -244,6 +253,7 @@ const techIcons = {
   },
 }
 
+
 const floatingTechs = [
   { name: 'css', x: '6%', y: '11%', size: '7rem', delay: '-8s', duration: '58s' },
   { name: 'html', x: '18%', y: '24%', size: '5.8rem', delay: '-22s', duration: '64s' },
@@ -407,21 +417,114 @@ function App() {
       <section className="portfolio-section" id="portfolio">
         <div className="section-heading">
           <span>Portfólio</span>
-          <h2>Projetos para apresentar depois</h2>
+          <h2>Projetos em Destaque</h2>
         </div>
         <div className="placeholder-grid">
+          
+
+  <article className="project-card">
+    <img
+      src={loja}
+      alt="Projeto de cardápio digital"
+      className="project-card-image"
+    />
+
+    <div className="project-card-content">
+      <h3>Loja virtual</h3>
+      <p>
+        E-commerce de todos os seus produtos
+      </p>
+    </div>
+  </article>
+
+  <article className="project-card">
+    <img
+      src={tetris}
+      alt="Projeto de cardápio digital"
+      className="project-card-image"
+    />
+
+    <div className="project-card-content">
+      <h3>Tetronomio Classic</h3>
+      <p>
+        Projeto autoral de aplicativo para Android e IOS
+      </p>
+    </div>
+  </article>
+
+  <article className="project-card">
+    <img
+      src={db}
+      alt="Projeto de cardápio digital"
+      className="project-card-image"
+    />
+
+    <div className="project-card-content">
+      <h3>Cardápio digital</h3>
+      <p>
+        Sistema de cardápio online para restaurantes,
+        com apresentação de produtos e pedidos.
+      </p>
+    </div>
+  </article>
+
+    <article className="project-card">
+    <img
+      src={backend}
+      alt="Projeto de cardápio digital"
+      className="project-card-image"
+    />
+
+    <div className="project-card-content">
+      <h3>Sistema de Autenticação e Gestão de Mídia</h3>
+      <p>
+        Plataforma backend completa para gerenciamento de usuários e arquivos.
+      </p>
+    </div>
+  </article>
+
+    <article className="project-card">
+    <img
+      src={cardapio_digital}
+      alt="Projeto de cardápio digital"
+      className="project-card-image"
+    />
+
+    <div className="project-card-content">
+      <h3>Cardápio digital</h3>
+      <p>
+        Sistema de cardápio online para restaurantes,
+        com apresentação de produtos e pedidos.
+      </p>
+    </div>
+  </article>
+
+    <article className="project-card">
+    <img
+      src={controle_de_estoque}
+      alt="Projeto de cardápio digital"
+      className="project-card-image"
+    />
+
+    <div className="project-card-content">
+      <h3>Sistemas de gestão</h3>
+      <p>
+          Controle de estoque, clientes e relatórios
+      </p>
+    </div>
+  </article>
+
+          {/* 
           <article>
-            <h3>Aplicativo comercial</h3>
-            <p>Espaço reservado para cases mobile, sistemas internos e apps publicados.</p>
+            <h3></h3>
+            <p></p>
           </article>
+
           <article>
-            <h3>Site institucional</h3>
-            <p>Área pronta para destacar resultados, tecnologias usadas e imagens do projeto.</p>
-          </article>
-          <article>
-            <h3>Identidade digital</h3>
-            <p>Use este bloco para mostrar marcas, interfaces, materiais e protótipos.</p>
-          </article>
+            <h3></h3>
+            <p></p>
+          </article> */}
+
         </div>
       </section>
 
