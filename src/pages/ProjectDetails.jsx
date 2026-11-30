@@ -1,6 +1,8 @@
 
 import { Link, useParams } from 'react-router-dom'
 import { projects } from '../data/projects'
+import telaInicial from './assets/img/tela_inicial.jpg'
+import gameplay from './assets/img/gameplay.jpg'
 import './ProjectDetails.css'
 
 const tetronomio = {
@@ -143,30 +145,36 @@ function ProjectDetails() {
         </div>
       </section>
 
-      {/* FUNCIONALIDADES */}
-      <section className="case-section case-features">
-        <div className="case-section-heading">
-          <span className="case-kicker">02 · FUNCIONALIDADES</span>
-          <h2>O que existe por trás do jogo?</h2>
-          <p>
-            Mecânicas, recursos e elementos que compõem a experiência
-            do Tetronomio Classic.
-          </p>
-        </div>
+{/* FUNCIONALIDADES */}
+<section className="case-section case-features">
+  <div className="case-section-heading">
+    <span className="case-kicker">02 · FUNCIONALIDADES</span>
+    <h2>O que existe por trás do jogo?</h2>
+    <p>
+      Mecânicas, recursos e elementos que compõem a experiência
+      do Tetronomio Classic.
+    </p>
+  </div>
 
-        <div className="case-feature-grid">
-          {tetronomio.features.map((feature) => (
-            <article className="case-feature-card" key={feature.title}>
-              <span className="case-feature-icon">
-                {feature.icon}
-              </span>
+  <div className="case-features-layout">
+    <div className="case-feature-grid">
+      {tetronomio.features.map((feature) => (
+        <article className="case-feature-card" key={feature.title}>
+          <span className="case-feature-icon">
+            {feature.icon}
+          </span>
 
-              <h3>{feature.title}</h3>
-              <p>{feature.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+          <h3>{feature.title}</h3>
+          <p>{feature.description}</p>
+        </article>
+      ))}
+    </div>
+
+    <div className="case-features-media">
+      <img src={gameplay} alt="Tela de gameplay do NeonCube" />
+    </div>
+  </div>
+</section>
 
       {/* EXPERIÊNCIA VISUAL */}
       <section className="case-experience">
@@ -183,11 +191,8 @@ function ProjectDetails() {
         </div>
 
         <div className="case-experience-art">
-          <div className="neon-block block-one" />
-          <div className="neon-block block-two" />
-          <div className="neon-block block-three" />
-          <div className="neon-block block-four" />
-          <span>GAME FEEL</span>
+          <img src={telaInicial} alt="" />
+
         </div>
       </section>
 
